@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-test/
+*.log
+.DS_Store
+.env
+.env.local
+report.json
+report.csv
+report.md

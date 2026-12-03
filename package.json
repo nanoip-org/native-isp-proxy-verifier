@@ -1,0 +1,65 @@
+{
+  "name": "native-isp-proxy-verifier",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI to audit static ISP & residential proxies across 4 layers: live exit ASN, authoritative RIR RDAP (APNIC/TWNIC, ARIN, KRNIC, RIPE), BGP origin, rDNS hygiene, and real RFC 1928 SOCKS5 UDP ASSOCIATE.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "native-isp-audit": "dist/cli.js",
+    "isp-proxy-audit": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh-CN.md",
+    "README.zh-TW.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "dev": "node --experimental-strip-types src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && npm run test:unit",
+    "test:unit": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "clean": "rm -rf dist dist-test"
+  },
+  "keywords": [
+    "proxy",
+    "isp-proxy",
+    "static-isp-proxy",
+    "residential-proxy",
+    "native-ip",
+    "broadcast-ip",
+    "socks5",
+    "udp",
+    "asn",
+    "rdap",
+    "bgp",
+    "whois",
+    "proxy-checker",
+    "chunghwa-telecom",
+    "verizon",
+    "sejong-telecom",
+    "adspower"
+  ],
+  "author": "NanoIP (https://www.nanoip.net)",
+  "license": "MIT",
+  "homepage": "https://github.com/nanoip-org/native-isp-proxy-verifier#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nanoip-org/native-isp-proxy-verifier.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nanoip-org/native-isp-proxy-verifier/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
