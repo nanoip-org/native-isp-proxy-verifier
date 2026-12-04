@@ -6,6 +6,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
+    "native-isp-proxy-verifier": "dist/cli.js",
     "native-isp-audit": "dist/cli.js",
     "isp-proxy-audit": "dist/cli.js"
   },
@@ -23,6 +24,7 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run build && npm run test:unit",
     "test:unit": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "prepublishOnly": "npm run test",
     "clean": "rm -rf dist dist-test"
   },
   "keywords": [
@@ -42,7 +44,9 @@
     "chunghwa-telecom",
     "verizon",
     "sejong-telecom",
-    "adspower"
+    "adspower",
+    "dolphin-anty",
+    "bitbrowser"
   ],
   "author": "NanoIP (https://www.nanoip.net)",
   "license": "MIT",

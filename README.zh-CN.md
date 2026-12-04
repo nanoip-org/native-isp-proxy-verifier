@@ -39,7 +39,7 @@ node dist/cli.js --file examples/proxies.example.txt --concurrency 5 --format ma
 node dist/cli.js --file examples/proxies.example.txt --format csv --output audit.csv
 ```
 
-> 所有输出（终端 / JSON / CSV / Markdown）都会自动脱敏密码为 `user:***@host:port`，避免团队分享报告时泄露代理凭据。
+> 所有输出（终端 / JSON / CSV / Markdown）都会自动脱敏密码为 `user:***@host:port`，避免团队分享报告时泄露代理凭据。需要把混杂代理列表本地转换为 AdsPower、Dolphin Anty 或比特浏览器格式，可使用 100% 纯前端运行的[代理格式转换器](https://www.nanoip.net/zh/tools/proxy-format-converter)。
 
 ---
 

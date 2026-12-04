@@ -49,7 +49,7 @@ node dist/cli.js --file examples/proxies.example.txt --concurrency 5 --format ma
 node dist/cli.js --file examples/proxies.example.txt --format csv --output audit.csv
 ```
 
-> If published to npm or linked globally (`npm link`), run directly via `native-isp-audit` or `isp-proxy-audit`.
+> If published to npm or linked globally (`npm link`), run directly via `npx native-isp-proxy-verifier`, `native-isp-audit`, or `isp-proxy-audit`. Need to normalize mixed proxy lists (`host:port:user:pass`, URLs, CSV) for AdsPower, Dolphin Anty, or BitBrowser? Use our 100% client-side [Proxy Format Converter](https://www.nanoip.net/tools/proxy-format-converter).
 
 ### Example Output (Single Target)
 
