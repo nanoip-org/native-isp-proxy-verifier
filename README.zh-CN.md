@@ -1,6 +1,6 @@
 # native-isp-proxy-verifier（原生 ISP 代理四维验货工具）
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md) · [四大运营商实测基准 (BENCHMARK.md)](BENCHMARK.md)
 
 **零运行时依赖的 Node.js / TypeScript 开源 CLI 工具：一键核验任意静态 ISP / 静态住宅代理的真实原生运营商归属、广播 IP 识别、rDNS 纯净度与真实 RFC 1928 SOCKS5 UDP 转发能力。**
 
@@ -64,6 +64,7 @@ node dist/cli.js --file examples/proxies.example.txt --format csv --output audit
 | 中国台湾（TW） | 中华电信（`HiNet`） | `AS3462` | TWNIC / APNIC（`HINET-NET`） | `*.hinet-ip.hinet.net`（自动排查残留企业 PTR） | [中华电信 AS3462 指南](https://www.nanoip.net/zh/blog/chunghwa-isp-proxy-vs-vps) |
 | 美国（US） | Verizon Business / Fios | `AS701` | ARIN（`UUNET63`） | 静态 ISP 默认无 PTR 属正常；常定位弗吉尼亚阿什本 | [美国 Verizon AS701 指南](https://www.nanoip.net/zh/blog/verizon-as701-isp-proxy) |
 | 韩国（KR） | 世宗网络（`Sejong Networks`） | `AS9848` | KRNIC / APNIC（`SEJONG NETWORKS`） | 默认无 PTR 属正常；定位首尔（非世宗市） | [韩国世宗 AS9848 指南](https://www.nanoip.net/zh/blog/sejong-as9848-isp-proxy) |
+| 日本（JP） | Internet Initiative Japan（`IIJ`） | `AS2497` | JPNIC / APNIC（原生 `61.124.x.x`） | 默认无 PTR 属正常；东京双 ISP、非 Anycast | [日本东京 IIJ AS2497 指南](https://www.nanoip.net/zh/blog/iij-as2497-japan-isp-proxy) |
 | 韩国（KR） | KT / SK Broadband / LG U+ | `AS4766` / `AS9318` / `AS3786` | KRNIC / APNIC | 普遍无 PTR | — |
 | 美国（US） | Comcast / AT&T / Charter / Cox | `AS7922` / `AS7018` / `AS20115` / `AS22773` | ARIN | 家宽规律 PTR | — |
 | 日本（JP） | NTT（OCN）/ KDDI / SoftBank | `AS4713` / `AS2516` / `AS17676` | JPNIC / APNIC | 家宽规律 PTR | — |

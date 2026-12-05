@@ -142,7 +142,18 @@ export const KNOWN_CARRIERS: KnownCarrier[] = [
     unsetPtrExpected: true,
   },
 
-  // Asia-Pacific & Europe major wireline ISPs
+  // Japan & Asia-Pacific / Europe major wireline ISPs
+  {
+    asn: 2497,
+    name: 'Internet Initiative Japan Inc.',
+    brand: 'IIJ',
+    country: 'JP',
+    rir: 'JPNIC / APNIC',
+    expectedNetNames: ['IIJ', 'IIJ-NET'],
+    unsetPtrExpected: true,
+    expectedGeoNote: 'Tokyo native Dual-ISP space (Asia/Tokyo, non-anycast); PTR is commonly unset on static ISP blocks.',
+    referenceUrl: 'https://www.nanoip.net/blog/iij-as2497-japan-isp-proxy',
+  },
   { asn: 4713, name: 'NTT Communications (OCN)', brand: 'NTT / OCN', country: 'JP', rir: 'JPNIC / APNIC', expectedRdnsPatterns: [/\.ocn\.ne\.jp$/i] },
   { asn: 2516, name: 'KDDI Corporation', brand: 'KDDI / au', country: 'JP', rir: 'JPNIC / APNIC', expectedRdnsPatterns: [/\.dion\.ne\.jp$/i] },
   { asn: 17676, name: 'SoftBank BB Corp.', brand: 'SoftBank', country: 'JP', rir: 'JPNIC / APNIC', expectedRdnsPatterns: [/\.bbtec\.net$/i] },

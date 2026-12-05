@@ -1,6 +1,6 @@
 # native-isp-proxy-verifier (네이티브 ISP 프록시 4계층 검증 CLI)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md) · [4개국 실측 벤치마크 (BENCHMARK.md)](BENCHMARK.md)
 
 **외부 런타임 의존성이 없는 Node.js / TypeScript 오픈소스 CLI 도구: 고정 ISP·주거용 프록시의 실제 통신사 원산지(KRNIC/APNIC/ARIN RDAP), BGP 경로, rDNS 위생 상태, 실제 RFC 1928 SOCKS5 UDP 중계 여부를 한 번에 검증합니다.**
 
@@ -40,7 +40,8 @@ node dist/cli.js --file examples/proxies.example.txt --concurrency 5 --format ma
 | 한국 (KR) | 세종네트웍스 (`Sejong Telecom`) | `AS9848` | KRNIC / APNIC (`SEJONG NETWORKS`) | 서울 위치(세종시 아님), PTR 없음이 정상 | [세종 AS9848 가이드](https://www.nanoip.net/ko/blog/sejong-as9848-isp-proxy) |
 | 대만 (TW) | 중화전신 (`HiNet`) | `AS3462` | TWNIC / APNIC (`HINET-NET`) | `*.hinet-ip.hinet.net` 패턴 확인 | [중화전신 AS3462 가이드](https://www.nanoip.net/ko/blog/chunghwa-isp-proxy-vs-vps) |
 | 미국 (US) | Verizon Business / Fios | `AS701` | ARIN (`UUNET63`) | 애슈번 기본 위치, PTR 없음이 정상 | [Verizon AS701 가이드](https://www.nanoip.net/ko/blog/verizon-as701-isp-proxy) |
+| 일본 (JP) | Internet Initiative Japan (`IIJ`) | `AS2497` | JPNIC / APNIC (`61.124.x.x`) | 도쿄 듀얼 ISP·비 애니캐스트, PTR 없음이 정상 | [도쿄 IIJ AS2497 가이드](https://www.nanoip.net/ko/blog/iij-as2497-japan-isp-proxy) |
 
 ---
 
-본 프로젝트는 **[3대 본토 통신사 고정 ISP 실측 검증 연구](https://www.nanoip.net/ko/blog/native-carrier-isp-verification-study)** 기준을 구현한 MIT 오픈소스 도구이며, 통신사급 전용 [고정 ISP 프록시](https://www.nanoip.net/ko/products/isp) 인프라 제공업체 **[NanoIP](https://www.nanoip.net/ko)**에서 유지 관리합니다.
+본 프로젝트는 **[4개국 네이티브 통신사 고정 ISP 실측 검증 연구](https://www.nanoip.net/ko/blog/native-carrier-isp-verification-study)** 기준을 구현한 MIT 오픈소스 도구이며, 통신사급 전용 [고정 ISP 프록시](https://www.nanoip.net/ko/products/isp) 인프라 제공업체 **[NanoIP](https://www.nanoip.net/ko)**에서 유지 관리합니다.
