@@ -55,6 +55,55 @@ test('confirms Taiwan Chunghwa Telecom AS3462 HiNet as NATIVE_CARRIER', () => {
   assert.equal(report.warnings.length, 0);
 });
 
+test('confirms US AT&T AS7018 lightspeed sbcglobal PTR as NATIVE_CARRIER', () => {
+  const carrier = findKnownCarrier(7018);
+  const rdns = classifyRdns(['108-192-0-10.lightspeed.sbndin.sbcglobal.net'], carrier);
+  assert.equal(rdns.status, 'BROADBAND_MATCH');
+
+  const report = evaluateAudit({
+    target: { kind: 'ip', displayLabel: '108.192.0.10', ip: '108.192.0.10' },
+    exitIp: '108.192.0.10',
+    geo: {
+      ok: true,
+      ip: '108.192.0.10',
+      country: 'US',
+      region: 'Indiana',
+      city: 'Mishawaka',
+      org: 'AS7018 AT&T Enterprises, LLC',
+      asn: 7018,
+      hostname: '108-192-0-10.lightspeed.sbndin.sbcglobal.net',
+      source: 'ipinfo.io',
+    },
+    rdap: {
+      ok: true,
+      rir: 'ARIN',
+      country: 'US',
+      netName: 'SBCIS-SBIS',
+      cidr: '108.192.0.0/10',
+      orgName: 'AT&T Enterprises, LLC',
+      remarks: [],
+      sourceUrl: 'https://rdap.arin.net/registry/ip/108.192.0.10',
+    },
+    bgp: {
+      ok: true,
+      asn: 7018,
+      holder: 'ATT-INTERNET4 - AT&T Enterprises, LLC',
+      prefix: '108.192.0.0/10',
+      announced: true,
+      source: 'RIPEstat',
+    },
+    rdns,
+    udp: skippedUdp,
+    options: { expectedCountry: 'US', expectedAsn: 7018 },
+  });
+
+  assert.equal(report.verdict, 'NATIVE_CARRIER');
+  assert.equal(report.carrierMatch?.brand, 'AT&T');
+  assert.equal(report.expectedCountryMatch, true);
+  assert.equal(report.expectedAsnMatch, true);
+  assert.equal(report.warnings.length, 0);
+});
+
 test('flags stale third-party corporate PTR hostname on HiNet block', () => {
   const carrier = findKnownCarrier(3462);
   const rdns = classifyRdns(['mail.old-enterprise-client.com.tw'], carrier);

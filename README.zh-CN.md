@@ -62,11 +62,13 @@ node dist/cli.js --file examples/proxies.example.txt --format csv --output audit
 | 地区 | 运营商 | ASN | 权威注册机构 | rDNS / 定位特征 | 详细核验参考 |
 | --- | --- | --- | --- | --- | --- |
 | 中国台湾（TW） | 中华电信（`HiNet`） | `AS3462` | TWNIC / APNIC（`HINET-NET`） | `*.hinet-ip.hinet.net`（自动排查残留企业 PTR） | [中华电信 AS3462 指南](https://www.nanoip.net/zh/blog/chunghwa-isp-proxy-vs-vps) |
+| 美国（US） | AT&T（`Fiber / U-verse`） | `AS7018` | ARIN（`SBCIS-SBIS`，`108.192.0.0/10`） | `*.lightspeed.<pop>.sbcglobal.net`（FCrDNS、双 ISP、加州尔湾） | [美国 AT&T AS7018 指南](https://www.nanoip.net/zh/blog/att-as7018-isp-proxy) |
 | 美国（US） | Verizon Business / Fios | `AS701` | ARIN（`UUNET63`） | 静态 ISP 默认无 PTR 属正常；常定位弗吉尼亚阿什本 | [美国 Verizon AS701 指南](https://www.nanoip.net/zh/blog/verizon-as701-isp-proxy) |
 | 韩国（KR） | 世宗网络（`Sejong Networks`） | `AS9848` | KRNIC / APNIC（`SEJONG NETWORKS`） | 默认无 PTR 属正常；定位首尔（非世宗市） | [韩国世宗 AS9848 指南](https://www.nanoip.net/zh/blog/sejong-as9848-isp-proxy) |
 | 日本（JP） | Internet Initiative Japan（`IIJ`） | `AS2497` | JPNIC / APNIC（原生 `61.124.x.x`） | 默认无 PTR 属正常；东京双 ISP、非 Anycast | [日本东京 IIJ AS2497 指南](https://www.nanoip.net/zh/blog/iij-as2497-japan-isp-proxy) |
+| 巴西（BR） | ML Telecom | `AS10704` | Registro.br / LACNIC（`200.234.128.0/18`） | 默认无 PTR 属正常；里约热内卢直分原生段 | [巴西 ML Telecom AS10704 指南](https://www.nanoip.net/zh/blog/ml-telecom-as10704-brazil-isp-proxy) |
 | 韩国（KR） | KT / SK Broadband / LG U+ | `AS4766` / `AS9318` / `AS3786` | KRNIC / APNIC | 普遍无 PTR | — |
-| 美国（US） | Comcast / AT&T / Charter / Cox | `AS7922` / `AS7018` / `AS20115` / `AS22773` | ARIN | 家宽规律 PTR | — |
+| 美国（US） | Comcast / Charter / Cox | `AS7922` / `AS20115` / `AS22773` | ARIN | 家宽规律 PTR | — |
 | 日本（JP） | NTT（OCN）/ KDDI / SoftBank | `AS4713` / `AS2516` / `AS17676` | JPNIC / APNIC | 家宽规律 PTR | — |
 
 ---

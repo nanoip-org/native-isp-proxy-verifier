@@ -90,11 +90,13 @@ Curated carrier rules in [`src/data/carriers.ts`](src/data/carriers.ts) cover 25
 | Market | Carrier | ASN | RIR Registry | Expected rDNS / PTR | Verification Reference |
 | --- | --- | --- | --- | --- | --- |
 | Taiwan (TW) | Chunghwa Telecom (`HiNet`) | `AS3462` | TWNIC / APNIC (`HINET-NET`) | `*.hinet-ip.hinet.net` (flag stale corporate PTR) | [Chunghwa AS3462 Guide](https://www.nanoip.net/blog/chunghwa-telecom) |
+| United States (US) | AT&T (`Fiber / U-verse`) | `AS7018` | ARIN (`SBCIS-SBIS`, `108.192.0.0/10`) | `*.lightspeed.<pop>.sbcglobal.net` (FCrDNS, Dual-ISP) | [AT&T AS7018 Audit Guide](https://www.nanoip.net/blog/att-as7018-isp-proxy) |
 | United States (US) | Verizon Business / Fios | `AS701` | ARIN (`UUNET63`) | Unset PTR expected on static ISP; Ashburn, VA default geo | [Verizon AS701 Audit Guide](https://www.nanoip.net/blog/verizon-as701-isp-proxy) |
 | South Korea (KR) | Sejong Networks (`Sejong Telecom`) | `AS9848` | KRNIC / APNIC (`SEJONG NETWORKS`) | Unset PTR expected; Seoul geo (not Sejong City) | [Sejong AS9848 Audit Guide](https://www.nanoip.net/blog/sejong-as9848-isp-proxy) |
 | Japan (JP) | Internet Initiative Japan (`IIJ`) | `AS2497` | JPNIC / APNIC (native JP `61.124.x.x`) | Unset PTR expected; Tokyo Dual-ISP, non-anycast | [Tokyo IIJ AS2497 Audit Guide](https://www.nanoip.net/blog/iij-as2497-japan-isp-proxy) |
+| Brazil (BR) | ML Telecom | `AS10704` | Registro.br / LACNIC (`200.234.128.0/18`) | Unset PTR expected; Rio de Janeiro native allocation | [ML Telecom AS10704 Audit Guide](https://www.nanoip.net/blog/ml-telecom-as10704-brazil-isp-proxy) |
 | South Korea (KR) | KT / SK Broadband / LG U+ | `AS4766` / `AS9318` / `AS3786` | KRNIC / APNIC | Unset PTR common | — |
-| United States (US) | Comcast / AT&T / Charter / Cox | `AS7922` / `AS7018` / `AS20115` / `AS22773` | ARIN | Carrier broadband PTR | — |
+| United States (US) | Comcast / Charter / Cox | `AS7922` / `AS20115` / `AS22773` | ARIN | Carrier broadband PTR | — |
 | Japan (JP) | NTT (OCN) / KDDI / SoftBank | `AS4713` / `AS2516` / `AS17676` | JPNIC / APNIC | Carrier broadband PTR | — |
 | Europe (GB/DE/FR) | BT / Deutsche Telekom / Orange | `AS2856` / `AS3320` / `AS3215` | RIPE | Carrier broadband PTR | — |
 
@@ -131,6 +133,6 @@ npm test
 
 ## Methodology & Maintainer
 
-This verifier implements the open four-layer audit pipeline published in the **[Native Carrier Static ISP Verification Study](https://www.nanoip.net/blog/native-carrier-isp-verification-study)** (covering Taiwan Chunghwa Telecom `AS3462`, US Verizon `AS701`, South Korea Sejong Networks `AS9848`, and Japan Tokyo IIJ `AS2497`). See **[BENCHMARK.md](BENCHMARK.md)** for the full anonymized 4-carrier verification matrix.
+This verifier implements the open four-layer audit pipeline published in the **[Native Carrier Static ISP Verification Study](https://www.nanoip.net/blog/native-carrier-isp-verification-study)** (covering Taiwan Chunghwa Telecom `AS3462`, US AT&T `AS7018`, US Verizon `AS701`, South Korea Sejong Networks `AS9848`, Japan Tokyo IIJ `AS2497`, and Brazil ML Telecom `AS10704`). See **[BENCHMARK.md](BENCHMARK.md)** for the full anonymized verification matrix.
 
 Maintained as an open-source MIT project by **[NanoIP](https://www.nanoip.net)** — a carrier-grade native proxy infrastructure provider offering 100% dedicated [static ISP proxies](https://www.nanoip.net/products/isp) alongside global residential and 4G/5G mobile IPs.

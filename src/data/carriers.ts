@@ -66,11 +66,15 @@ export const KNOWN_CARRIERS: KnownCarrier[] = [
   },
   {
     asn: 7018,
-    name: 'AT&T Services, Inc.',
+    name: 'AT&T Enterprises, LLC (AT&T Fiber / U-verse)',
     brand: 'AT&T',
     country: 'US',
     rir: 'ARIN',
+    expectedNetNames: ['SBCIS-SBIS', 'SBCIS', 'ATT'],
     expectedRdnsPatterns: [/\.lightspeed\.[a-z0-9]+\.sbcglobal\.net$/i, /\.att\.net$/i],
+    unsetPtrExpected: false,
+    expectedGeoNote: 'Southern California AT&T Fiber/U-verse static ISP space (Irvine/LA, America/Los_Angeles, Cloudflare LAX) with FCrDNS lightspeed.<pop>.sbcglobal.net; Dual-ISP (ASN: ISP + Company: ISP).',
+    referenceUrl: 'https://www.nanoip.net/blog/att-as7018-isp-proxy',
   },
   {
     asn: 20115,
@@ -166,6 +170,16 @@ export const KNOWN_CARRIERS: KnownCarrier[] = [
   { asn: 577, name: 'Bell Canada', brand: 'Bell', country: 'CA', rir: 'ARIN' },
   { asn: 812, name: 'Rogers Communications', brand: 'Rogers', country: 'CA', rir: 'ARIN' },
   { asn: 1221, name: 'Telstra Corporation', brand: 'Telstra', country: 'AU', rir: 'APNIC' },
+  {
+    asn: 10704,
+    name: 'ML Telecom (Brazil)',
+    brand: 'ML Telecom',
+    country: 'BR',
+    rir: 'Registro.br / LACNIC',
+    unsetPtrExpected: true,
+    expectedGeoNote: 'Rio de Janeiro native static ISP allocation (200.234.128.0/18 since 2000); PTR is normally unset.',
+    referenceUrl: 'https://www.nanoip.net/blog/ml-telecom-as10704-brazil-isp-proxy',
+  },
   { asn: 26599, name: 'Telefônica Brasil (Vivo)', brand: 'Vivo', country: 'BR', rir: 'LACNIC' },
   { asn: 28573, name: 'Claro S.A.', brand: 'Claro', country: 'BR', rir: 'LACNIC' },
 ];
