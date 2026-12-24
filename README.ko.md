@@ -39,6 +39,7 @@ node dist/cli.js --file examples/proxies.example.txt --concurrency 5 --format ma
 | --- | --- | --- | --- | --- | --- |
 | 한국 (KR) | 세종네트웍스 (`Sejong Telecom`) | `AS9848` | KRNIC / APNIC (`SEJONG NETWORKS`) | 서울 위치(세종시 아님), PTR 없음이 정상 | [세종 AS9848 가이드](https://www.nanoip.net/ko/blog/sejong-as9848-isp-proxy) |
 | 대만 (TW) | 중화전신 (`HiNet`) | `AS3462` | TWNIC / APNIC (`HINET-NET`) | `*.hinet-ip.hinet.net` 패턴 확인 | [중화전신 AS3462 가이드](https://www.nanoip.net/ko/blog/chunghwa-isp-proxy-vs-vps) |
+| 미국 (US) | AT&T (`Fiber / U-verse`) | `AS7018` | ARIN (`SBCIS-SBIS`, `108.192.0.0/10`) | 캘리포니아 어바인 듀얼 ISP·`*.lightspeed.<pop>.sbcglobal.net` FCrDNS | [AT&T AS7018 가이드](https://www.nanoip.net/ko/blog/att-as7018-isp-proxy) |
 | 미국 (US) | Verizon Business / Fios | `AS701` | ARIN (`UUNET63`) | 애슈번 기본 위치, PTR 없음이 정상 | [Verizon AS701 가이드](https://www.nanoip.net/ko/blog/verizon-as701-isp-proxy) |
 | 일본 (JP) | Internet Initiative Japan (`IIJ`) | `AS2497` | JPNIC / APNIC (`61.124.x.x`) | 도쿄 듀얼 ISP·비 애니캐스트, PTR 없음이 정상 | [도쿄 IIJ AS2497 가이드](https://www.nanoip.net/ko/blog/iij-as2497-japan-isp-proxy) |
 
